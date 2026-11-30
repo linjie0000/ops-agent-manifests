@@ -16,7 +16,7 @@ spec:
     server: 'https://kubernetes.default.svc'   # ⑨ 部署到哪个集群，部署到 ArgoCD 自己所在的那个集群
     namespace: default              # ⑩ 部署到哪个命名空间
   # 👇 核心：忽略特定字段的差异。告诉 ArgoCD：**对某些资源的某些字段，集群里的值与 Git 里的值不一致时，不要判定为 OutOfSync，也不要执行 selfHeal 覆盖回去**。
-  ignoreDifferences:
+  ignoreDifferences:  #自动同步时不关注该参数
   # 1. 忽略副本数（因为 HPA 会根据负载动态调整，ArgoCD 不要去管）
   - group: apps   #资源所属的 API Group 
     kind: Deployment  #资源类型

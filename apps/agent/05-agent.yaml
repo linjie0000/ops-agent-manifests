@@ -13,6 +13,7 @@ spec:
       labels:
         app: ops-agent
     spec:
+      revisionHistoryLimit: 2  # 只保留最近 2 个历史版本，淘汰旧的
       serviceAccountName: ops-agent-sa # 数据流转：将 RBAC 权限注入 Pod，沙盒里的 kubectl 自动生效
       imagePullSecrets:
       - name: registry-auth            # 数据流转：ArgoCD 部署出的 Pod 会使用此凭证拉取本地 Harbor 镜像，如果仓库需要登录到该secrets中拿
